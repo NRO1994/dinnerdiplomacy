@@ -1,0 +1,74 @@
+{
+  "haushalt": {
+    "personen": 3,
+    "beschreibung": "2 Erwachsene, 1 Kleinkind"
+  },
+  "ernaehrung": {
+    "vegetarisch": true,
+    "ersatzprodukte": true,
+    "kleinkind_gerecht": true,
+    "kleinkind_hinweis": "Gerichte müssen einfach zu essen sein. Nudeln, Kartoffeln, Reis bevorzugt."
+  },
+  "mahlzeiten": {
+    "geplant": "abendessen",
+    "mittags_info": "Alle essen mittags ausgewogen in Kantine/Kita"
+  },
+  "einkauf": {
+    "rhythmus": "1x pro Woche",
+    "wochenmarkt": true,
+    "haltbarkeit_beachten": true
+  },
+  "vorlieben": {
+    "beilagen": [
+      "Kartoffeln",
+      "Nudeln",
+      "Reis",
+      "Kritharaki"
+    ],
+    "gemuese": [
+      "Paprika",
+      "Karotten",
+      "Spinat",
+      "Champignons",
+      "Lauchzwiebeln",
+      "Rote Zwiebeln"
+    ],
+    "proteine": [
+      "Tofu",
+      "Soja-Schnetzel",
+      "Ei",
+      "Käse",
+      "Schafskäse"
+    ],
+    "gerichte": [
+      "Pizza (selbstgemacht)",
+      "Burger (selbstgemacht)",
+      "Kartoffelauflauf",
+      "Nudelauflauf",
+      "Lasagne",
+      "Quiche",
+      "Spinatknödel",
+      "Kartoffelsuppe",
+      "Kürbissuppe"
+    ],
+    "sonstiges": [
+      "Kokosmilch",
+      "Gnocchi",
+      "Maultaschen"
+    ]
+  },
+  "wuerzprofil": [
+    "Sojasauce",
+    "Chili",
+    "Parmesan",
+    "Muskat",
+    "Curry",
+    "mexikanische Gewürze",
+    "Pfeffer",
+    "Gemüsebrühe",
+    "Knoblauch",
+    "Mango Chutney"
+  ],
+  "wuerz_hinweis": "Möglichst wenig Salz",
+  "nicht_auf_einkaufsliste": "Gewürze, Öl, Essig, Mehl, Zucker, Butter und andere Standardvorräte"
+}
