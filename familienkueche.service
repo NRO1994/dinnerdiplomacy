@@ -1,0 +1,37 @@
+# Familienküche - systemd Service
+#
+# Installation:
+#   sudo cp familienkueche.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable familienkueche
+#   sudo systemctl start familienkueche
+#
+# Logs anzeigen:
+#   sudo journalctl -u familienkueche -f
+
+[Unit]
+Description=Familienküche - Wöchentlicher Ernährungsplaner
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/familienkueche
+EnvironmentFile=/opt/familienkueche/.env
+ExecStart=/opt/familienkueche/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=5
+
+# Sicherheit
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/familienkueche/data
+
+# Ressourcen
+MemoryMax=256M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

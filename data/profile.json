@@ -1,8 +1,13 @@
 {
-  "haushalt": {
-    "personen": 3,
-    "beschreibung": "2 Erwachsene, 1 Kleinkind"
-  },
+  "personen": [
+    {"name": "Erwachsener 1", "alter": 35, "besonderheiten": null},
+    {"name": "Erwachsener 2", "alter": 35, "besonderheiten": null},
+    {"name": "Kind", "alter": 3, "besonderheiten": "Kleinkind"}
+  ],
+  "allergien": [],
+  "unvertraeglichkeiten": [],
+  "abneigungen": [],
+  "kuechenausstattung": ["Backofen", "Herd", "Mixer"],
   "ernaehrung": {
     "vegetarisch": true,
     "ersatzprodukte": true,

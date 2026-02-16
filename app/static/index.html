@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a7c59">
+    <meta name="description" content="Wöchentlicher vegetarischer Ernährungsplaner für die Familie">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kochen">
+    <meta name="format-detection" content="telephone=no">
+    <title>Familienküche</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="apple-touch-icon" href="/static/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/icon-192.svg">
+</head>
+<body>
+    <!-- Offline Banner -->
+    <div id="offline-banner" class="offline-banner hidden">
+        Offline - Einkaufsliste verfügbar
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <header>
+        <h1>Familienküche</h1>
+        <nav>
+            <button id="nav-plan" class="nav-btn active">Plan</button>
+            <button id="nav-shopping" class="nav-btn">Einkauf</button>
+            <button id="nav-profile" class="nav-btn">Profil</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Wochenplan-Ansicht -->
+        <section id="view-plan" class="view active">
+            <div id="plan-container">
+                <div id="plan-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Plan wird erstellt...</p>
+                </div>
+                <div id="plan-empty" class="empty-state">
+                    <p>Noch kein Wochenplan vorhanden.</p>
+                    <button id="btn-generate" class="btn-primary">Wochenplan erstellen</button>
+                </div>
+                <div id="plan-grid" class="plan-grid hidden"></div>
+            </div>
+            <div id="plan-actions" class="hidden">
+                <button id="btn-confirm" class="btn-primary">Plan bestätigen</button>
+                <button id="btn-regenerate" class="btn-secondary">Neu generieren</button>
+            </div>
+        </section>
+
+        <!-- Einkaufsliste-Ansicht -->
+        <section id="view-shopping" class="view hidden">
+            <div id="shopping-container">
+                <div id="shopping-empty" class="empty-state">
+                    <p>Keine Einkaufsliste vorhanden.</p>
+                </div>
+                <div id="shopping-list" class="hidden"></div>
+            </div>
+        </section>
+
+        <!-- Profil-Ansicht -->
+        <section id="view-profile" class="view hidden">
+            <div class="profile-tabs">
+                <button id="tab-profil" class="tab-btn active">Profil</button>
+                <button id="tab-favorites" class="tab-btn">Bewertungen</button>
+                <button id="tab-history" class="tab-btn">Historie</button>
+            </div>
+
+            <!-- Profil-Tab -->
+            <div id="profile-content" class="tab-content active">
+                <form id="profile-form">
+                    <div class="form-section">
+                        <h3>Personen im Haushalt</h3>
+                        <div id="personen-list"></div>
+                        <button type="button" id="btn-add-person" class="btn-small">+ Person hinzufügen</button>
+                    </div>
+
+                    <div class="form-section">
+                        <label for="ernaehrung">Ernährungsweise</label>
+                        <input type="text" id="ernaehrung" value="vegetarisch">
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Vorlieben</h3>
+                        <div id="vorlieben-tags" class="tag-list"></div>
+                        <div class="tag-input-row">
+                            <input type="text" id="vorlieben-input" placeholder="Neue Vorliebe">
+                            <button type="button" id="btn-add-vorliebe" class="btn-small">+</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Abneigungen</h3>
+                        <div id="abneigungen-tags" class="tag-list"></div>
+                        <div class="tag-input-row">
+                            <input type="text" id="abneigungen-input" placeholder="Neue Abneigung">
+                            <button type="button" id="btn-add-abneigung" class="btn-small">+</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Allergien & Unverträglichkeiten</h3>
+                        <div id="allergien-tags" class="tag-list"></div>
+                        <div class="tag-input-row">
+                            <input type="text" id="allergien-input" placeholder="Neue Allergie">
+                            <button type="button" id="btn-add-allergie" class="btn-small">+</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Profil speichern</button>
+                </form>
+            </div>
+
+            <!-- Bewertungen-Tab (Hits & Misses) -->
+            <div id="favorites-content" class="tab-content hidden">
+                <div class="favorites-section">
+                    <h3>Hits (Lieblingsgerichte)</h3>
+                    <div id="hits-list" class="favorites-list"></div>
+                </div>
+                <div class="favorites-section">
+                    <h3>Misses (Nicht wieder)</h3>
+                    <div id="misses-list" class="favorites-list"></div>
+                </div>
+            </div>
+
+            <!-- Historie-Tab -->
+            <div id="history-content" class="tab-content hidden">
+                <div id="history-list"></div>
+                <div id="history-empty" class="empty-state hidden">
+                    <p>Noch keine Historie vorhanden.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rezept-Detail-Modal -->
+        <div id="recipe-modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="modal-close" class="modal-close">&times;</button>
+                <div id="recipe-detail"></div>
+            </div>
+        </div>
+
+        <!-- Generierungs-Dialog mit Rückblick -->
+        <div id="generate-modal" class="modal hidden">
+            <div class="modal-content modal-large">
+                <h2>Neuen Wochenplan erstellen</h2>
+                <form id="generate-form">
+                    <!-- Rückblick letzte Woche -->
+                    <div id="rueckblick-section" class="hidden">
+                        <h3>Rückblick letzte Woche</h3>
+                        <p class="rueckblick-info">Was habt ihr wirklich gekocht?</p>
+                        <div id="rueckblick-list"></div>
+                    </div>
+
+                    <!-- Besonderheiten -->
+                    <div class="form-section">
+                        <label for="besonderheiten">Besonderheiten diese Woche:</label>
+                        <textarea id="besonderheiten" rows="3"
+                            placeholder="z.B. Mittwoch sind wir eingeladen, bitte nur schnelle Gerichte..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-cancel-generate" class="btn-secondary">Abbrechen</button>
+                        <button type="submit" class="btn-primary">Plan erstellen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bestätigungs-Dialog -->
+        <div id="confirm-modal" class="modal hidden">
+            <div class="modal-content modal-large">
+                <h2>Wochenplan bestätigen</h2>
+                <p>Der Plan wird in die Historie übernommen.</p>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-confirm" class="btn-secondary">Abbrechen</button>
+                    <button type="button" id="btn-do-confirm" class="btn-primary">Bestätigen</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
